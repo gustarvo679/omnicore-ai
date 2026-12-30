@@ -15,7 +15,11 @@ MODULE = test_npu_gemm_core
 ROWS ?= 4
 COLS ?= 4
 
-EXTRA_ARGS += -Wall -Wno-DECLFILENAME -Wno-WIDTHEXPAND
-EXTRA_ARGS += -GROWS=$(ROWS) -GCOLS=$(COLS)
+ifeq ($(SIM),verilator)
+    COMPILE_ARGS += -Wall -Wno-DECLFILENAME -Wno-WIDTHEXPAND
+    COMPILE_ARGS += -GROWS=$(ROWS) -GCOLS=$(COLS)
+else ifeq ($(SIM),icarus)
+    COMPILE_ARGS += -Pnpu_gemm_core.ROWS=$(ROWS) -Pnpu_gemm_core.COLS=$(COLS)
+endif
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
