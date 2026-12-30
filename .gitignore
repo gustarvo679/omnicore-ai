@@ -1,0 +1,23 @@
+# Build & Simulation artifacts
+sim_build/
+obj_dir/
+__pycache__/
+*.pyc
+*.pyo
+*.vcd
+*.fst
+*.ghw
+*.log
+results.xml
+.pytest_cache/
+.verilator_cache/
+
+# Generated traces (keep sample or regenerate via `make trace`)
+verif/traces/*.json
+!verif/traces/.gitkeep
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp

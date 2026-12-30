@@ -1,0 +1,5 @@
+# Python EDA & Architectural Modeling Dependencies
+# Pinned cocotb==1.9.2 for full compatibility with Ubuntu 24.04 Verilator 5.020
+numpy>=1.26.0
+cocotb==1.9.2
+pytest>=8.0.0
